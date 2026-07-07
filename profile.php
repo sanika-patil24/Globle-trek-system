@@ -1,49 +1,51 @@
 <?php
 session_start();
-//error_reporting(0);
+error_reporting(0);
 include('includes/config.php');
-if(strlen($_SESSION['alogin'])==0)
+if(strlen($_SESSION['login'])==0)
 	{	
 header('location:index.php');
 }
 else{
-
-if(isset($_POST['submit']))
-{
-$adminid=$_SESSION['alogin'];
+if(isset($_POST['submit6']))
+	{
 $name=$_POST['name'];
-$email=$_POST['email'];
-$mobile=$_POST['mobile'];
+$mobileno=$_POST['mobileno'];
+$email=$_SESSION['login'];
 
-$sql="update admin set Name=:name,EmailId=:email,MobileNumber=:mobile where UserName=:adminid";
+$sql="update tblusers set FullName=:name,MobileNumber=:mobileno where EmailId=:email";
 $query = $dbh->prepare($sql);
 $query->bindParam(':name',$name,PDO::PARAM_STR);
+$query->bindParam(':mobileno',$mobileno,PDO::PARAM_STR);
 $query->bindParam(':email',$email,PDO::PARAM_STR);
-$query->bindParam(':mobile',$mobile,PDO::PARAM_STR);
-$query->bindParam(':adminid',$adminid,PDO::PARAM_STR);
 $query->execute();
-
-echo "<script>alert('Profile has been updated.');</script>";
-echo "<script> window.location.href =profile.php;</script>";
-
+$msg="Profile Updated Successfully";
 }
-?>
 
+?>
 <!DOCTYPE HTML>
 <html>
 <head>
-<title>TMS | Admin Profile</title>
-
-<script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
-
-<link href="css/bootstrap.min.css" rel='stylesheet' type='text/css' />
+<title>Global Trek System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="Tourism Management System In PHP" />
+<script type="applijewelleryion/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
+<link href="css/bootstrap.css" rel='stylesheet' type='text/css' />
 <link href="css/style.css" rel='stylesheet' type='text/css' />
-<link rel="stylesheet" href="css/morris.css" type="text/css"/>
-<link href="css/font-awesome.css" rel="stylesheet"> 
-<script src="js/jquery-2.1.4.min.js"></script>
-<link href='//fonts.googleapis.com/css?family=Roboto:700,500,300,100italic,100,400' rel='stylesheet' type='text/css'/>
-<link href='//fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
-<link rel="stylesheet" href="css/icon-font.min.css" type='text/css' />
+<link href='//fonts.googleapis.com/css?family=Open+Sans:400,700,600' rel='stylesheet' type='text/css'>
+<link href='//fonts.googleapis.com/css?family=Roboto+Condensed:400,700,300' rel='stylesheet' type='text/css'>
+<link href='//fonts.googleapis.com/css?family=Oswald' rel='stylesheet' type='text/css'>
+<link href="css/font-awesome.css" rel="stylesheet">
+<!-- Custom Theme files -->
+<script src="js/jquery-1.12.0.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<!--animate-->
+<link href="css/animate.css" rel="stylesheet" type="text/css" media="all">
+<script src="js/wow.min.js"></script>
+	<script>
+		 new WOW().init();
+	</script>
 
   <style>
 		.errorWrap {
@@ -63,161 +65,83 @@ echo "<script> window.location.href =profile.php;</script>";
     box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
 }
 		</style>
-
-</head> 
+</head>
 <body>
-   <div class="page-container">
-   <!--/content-inner-->
-<div class="left-content">
-	   <div class="mother-grid-inner">
-              <!--header start here-->
+<!-- top-header -->
+<div class="top-header">
 <?php include('includes/header.php');?>
-							
-				     <div class="clearfix"> </div>	
-				</div>
-<!--heder end here-->
-	<ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="dashboard.php">Home</a><i class="fa fa-angle-right"></i>Admin Profile</li>
-            </ol>
-		<!--grid-->
- 	<div class="grid-form">
-
-  <div class="grid-form1">
-
-  	        	  
-				
-  <div class="panel-body">
-					<form  name="chngpwd" method="post" class="form-horizontal" onSubmit="return valid();">
-						 <?php 
-              $adminid=$_SESSION['alogin'];
-              $sql ="SELECT * from admin where UserName=:adminid";
-              $query= $dbh -> prepare($sql);
-              $query->bindParam(':adminid',$adminid, PDO::PARAM_STR);
-              $query-> execute();
-              $results = $query -> fetchAll(PDO::FETCH_OBJ);
-              $cnt=1;
-              if($query->rowCount() > 0)
-              {
-              foreach($results as $result)
-              { ?>
-
-              		<div class="form-group">
-							<label class="col-md-2 control-label">User Name</label>
-							<div class="col-md-8">
-								<div class="input-group">
-									<span class="input-group-addon">
-										<i class="fa fa-key"></i>
-									</span>
-									 <input class="form-control1" type="text" name="name" id="name" value="<?php echo $result->UserName;?>">
-								</div>
-							</div>
-						</div>
-
-						<div class="form-group">
-							<label class="col-md-2 control-label">Name</label>
-							<div class="col-md-8">
-								<div class="input-group">
-									<span class="input-group-addon">
-										<i class="fa fa-key"></i>
-									</span>
-									 <input class="form-control1" type="text" name="name" id="name" value="<?php echo $result->Name;?>">
-								</div>
-							</div>
-						</div>
-
-	<div class="form-group">
-							<label class="col-md-2 control-label">Email</label>
-							<div class="col-md-8">
-								<div class="input-group">
-									<span class="input-group-addon">
-										<i class="fa fa-key"></i>
-									</span>
-								<input class="form-control1" type="text" name="email" id="email" value="<?php echo $result->EmailId;?>">
-								</div>
-							</div>
-						</div>
-
-	<div class="form-group">
-							<label class="col-md-2 control-label">Mobile No</label>
-							<div class="col-md-8">
-								<div class="input-group">
-									<span class="input-group-addon">
-										<i class="fa fa-key"></i>
-									</span>
-								<input class="form-control1" type="text" name="mobile" id="mobile" value="<?php echo $result->MobileNumber;?>">
-								</div>
-							</div>
-						</div>
-							
-		 <?php }} ?>
-						<div class="col-sm-8 col-sm-offset-2">
-				<button type="submit" name="submit" class="btn-primary btn">Submit</button>
-				<button type="reset" class="btn-inverse btn">Reset</button>
-			</div>
-		</div>
-	
-					</form>
+<div class="banner-1 ">
+	<div class="container">
+		<h1 class="wow zoomIn animated animated" data-wow-delay=".5s" style="visibility: visible; animation-delay: 0.5s; animation-name: zoomIn;">TMS-Tourism Management System</h1>
 	</div>
 </div>
-</div>
-</div>
- 	<!--//grid-->
+<!--- /banner-1 ---->
+<!--- privacy ---->
+<div class="privacy">
+	<div class="container">
+		<h3 class="wow fadeInDown animated animated" data-wow-delay=".5s" style="visibility: visible; animation-delay: 0.5s; animation-name: fadeInDown;">My Profile!!</h3>
+		<form name="chngpwd" method="post">
+		 <?php if($error){?><div class="errorWrap"><strong>ERROR</strong>:<?php echo htmlentities($error); ?> </div><?php } 
+				else if($msg){?><div class="succWrap"><strong>SUCCESS</strong>:<?php echo htmlentities($msg); ?> </div><?php }?>
 
-<!-- script-for sticky-nav -->
-		<script>
-		$(document).ready(function() {
-			 var navoffeset=$(".header-main").offset().top;
-			 $(window).scroll(function(){
-				var scrollpos=$(window).scrollTop(); 
-				if(scrollpos >=navoffeset){
-					$(".header-main").addClass("fixed");
-				}else{
-					$(".header-main").removeClass("fixed");
-				}
-			 });
-			 
-		});
-		</script>
-		<!-- /script-for sticky-nav -->
-<!--inner block start here-->
-<div class="inner-block">
+<?php 
+$useremail=$_SESSION['login'];
+$sql = "SELECT * from tblusers where EmailId=:useremail";
+$query = $dbh -> prepare($sql);
+$query -> bindParam(':useremail',$useremail, PDO::PARAM_STR);
+$query->execute();
+$results=$query->fetchAll(PDO::FETCH_OBJ);
+$cnt=1;
+if($query->rowCount() > 0)
+{
+foreach($results as $result)
+{	?>
 
+	<p style="width: 350px;">
+		
+			<b>Name</b>  <input type="text" name="name" value="<?php echo htmlentities($result->FullName);?>" class="form-control" id="name" required="">
+	</p> 
+
+<p style="width: 350px;">
+<b>Mobile Number</b>
+<input type="text" class="form-control" name="mobileno" maxlength="10" value="<?php echo htmlentities($result->MobileNumber);?>" id="mobileno"  required="">
+</p>
+
+<p style="width: 350px;">
+<b>Email Id</b>
+	<input type="email" class="form-control" name="email" value="<?php echo htmlentities($result->EmailId);?>" id="email" readonly>
+			</p>
+<p style="width: 350px;">
+<b>Last Updation Date : </b>
+<?php echo htmlentities($result->UpdationDate);?>
+</p>
+
+<p style="width: 350px;">	
+<b>Reg Date :</b>
+<?php echo htmlentities($result->RegDate);?>
+			</p>
+<?php }} ?>
+
+			<p style="width: 350px;">
+<button type="submit" name="submit6" class="btn-primary btn">Updtae</button>
+			</p>
+			</form>
+
+		
+	</div>
 </div>
-<!--inner block end here-->
-<!--copy rights start here-->
+<!--- /privacy ---->
+<!--- footer-top ---->
+<!--- /footer-top ---->
 <?php include('includes/footer.php');?>
-<!--COPY rights end here-->
-</div>
-</div>
-  <!--//content-inner-->
-		<!--/sidebar-menu-->
-				<?php include('includes/sidebarmenu.php');?>
-							  <div class="clearfix"></div>		
-							</div>
-							<script>
-							var toggle = true;
-										
-							$(".sidebar-icon").click(function() {                
-							  if (toggle)
-							  {
-								$(".page-container").addClass("sidebar-collapsed").removeClass("sidebar-collapsed-back");
-								$("#menu span").css({"position":"absolute"});
-							  }
-							  else
-							  {
-								$(".page-container").removeClass("sidebar-collapsed").addClass("sidebar-collapsed-back");
-								setTimeout(function() {
-								  $("#menu span").css({"position":"relative"});
-								}, 400);
-							  }
-											
-											toggle = !toggle;
-										});
-							</script>
-<script src="js/jquery.nicescroll.js"></script>
-<script src="js/scripts.js"></script>
-<script src="js/bootstrap.min.js"></script>
-   
+<!-- signup -->
+<?php include('includes/signup.php');?>			
+<!-- //signu -->
+<!-- signin -->
+<?php include('includes/signin.php');?>			
+<!-- //signin -->
+<!-- write us -->
+<?php include('includes/write-us.php');?>
 </body>
 </html>
 <?php } ?>
